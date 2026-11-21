@@ -1,0 +1,5 @@
+﻿model,Total Return (%),Annual Return (%),Max Drawdown (%),Sharpe,Calmar,Final Equity (CNY),Trades
+lightgbm,29.58,29.72,11.67,1.26,2.55,129582.51,117
+tqnet,16.19,16.26,20.22,0.90,0.80,116192.51,88
+ridge,6.74,6.77,14.06,0.49,0.48,106742.28,41
+patchtst,1.22,1.23,11.27,0.16,0.11,101223.84,140

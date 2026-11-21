@@ -13,6 +13,7 @@
 | 最终预测与资金指标 | [outputs/metrics/](outputs/metrics/) |
 | 三轮报告、候选与交接说明 | [reports/baseline_tuning/](reports/baseline_tuning/) |
 | 原包说明与来源哈希 | [docs/delivery_20261120/](docs/delivery_20261120/) |
+| 组长报告图表与成绩汇总表 | [assets/](assets/)，由 `python -m src.evaluate` 生成 |
 
 初始资金 100,000 元，投资期 2025-10-10 收盘至 2026-10-23 收盘。使用冻结的收益—风险—成本分档策略，次日开盘成交，含约定税费、零滑点、期末市值估值。
 
@@ -34,6 +35,41 @@ python -X utf8 verify_delivery.py
 ```
 
 `requirements-models.txt` 记录模型额外依赖，PyTorch/CUDA 复用硬件兼容的现成环境。新复现输出写入 `work/`，不修改归档。官方骨干来源、固定提交及许可证在 `vendor/`。
+
+## 报告图表（组长）
+
+`src/evaluate.py` 读取 `outputs/preds/`、`outputs/metrics/strategy_metrics.csv`、`outputs/tables/` 中已有的结果，不训练、不回测，只画图。图中文字统一用英文，避免缺少中文字体时显示方框。依赖只有 `requirements.txt` 里的 numpy、pandas、matplotlib。
+
+```bash
+python -m src.evaluate
+```
+
+输出全部写入 `assets/`，重新运行会覆盖：
+
+| 文件 | 内容 | 数据来源 |
+| --- | --- | --- |
+| `01_metrics_comparison.png` | 四个模型的累计收益率、最大回撤、夏普比率 | `outputs/metrics/strategy_metrics.csv` |
+| `02_equity_drawdown.png` | 测试期净值与回撤曲线 | `outputs/tables/buy_hold_equity.csv`、`dual_ma_equity.csv` |
+| `03_prediction_vs_actual.png` | 四个模型预测收盘价与真实收盘价 | `outputs/preds/*_predictions.csv` |
+| `04_feature_correlation.png` | 17 列原始特征的相关系数，只用 2025-10-10 及之前的历史期 | `outputs/tables/raw_features.csv` |
+| `05_trading_signals.png` | 双均线基准的买卖点 | `outputs/tables/dual_ma_equity.csv`、`clean_prices.csv` |
+| `metrics_summary.csv` | 四个模型的成绩汇总表 | `outputs/metrics/strategy_metrics.csv` |
+
+![Model performance comparison](assets/01_metrics_comparison.png)
+
+![Portfolio NAV and drawdown](assets/02_equity_drawdown.png)
+
+![Predicted vs actual close](assets/03_prediction_vs_actual.png)
+
+![Feature correlation](assets/04_feature_correlation.png)
+
+![Dual MA trading signals](assets/05_trading_signals.png)
+
+当前限制，后续需要补：
+
+- 02 图只有 Buy & Hold 和双均线两条线。四个模型没有逐日净值文件，需要用 `src/backtest.py` 对其预测重新回测后才能加入。
+- 01 图和汇总表只含四个模型，`strategy_metrics.csv` 中没有两个基准。
+- 05 图的标记画在成交日收盘价上，实际成交价是当日开盘价。
 
 以下保留 A 原阶段的流程说明；当前模型使用修订数据及文末接口更新。
 
@@ -59,6 +95,8 @@ python -X utf8 verify_delivery.py
 | main.py | 第一阶段清洗、EDA、含税费回测入口 |
 | build_dataset.py | 第二阶段标签与切分入口 |
 | tests/ | 数据集和税费验证 |
+| src/evaluate.py | 组长的报告画图脚本 |
+| assets/ | 报告图表与成绩汇总表 |
 
 ## 统一数据规则
 
