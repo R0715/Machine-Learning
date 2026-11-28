@@ -1,0 +1,34 @@
+{
+  "timestamp_utc": "2026-11-27T14:32:02Z",
+  "seed": 42,
+  "device": "mps",
+  "fast_smoke": false,
+  "runtime_sec": 753.868,
+  "max_price_date": "2025-10-10",
+  "hard_cutoff_date": "2025-10-10",
+  "cutoff_verified": true,
+  "n_trials_frozen": 82,
+  "causal_best_half_life": 756,
+  "frozen_inputs_sha256": {
+    "config/strategy_frozen.json": "e75c757284877ab0a52a4a6e6147915a515f7fed43cd75f863fc4337dab7ca23",
+    "dataset/revised/manifest.json": "479bea62b162afe491cdfaa9e6bcb2ffc03759ec593db22b275ad02bd8774f5c",
+    "dataset/revised/preprocessing.json": "00e88089ea82ab890234b36b48043e98c370e5b603d82d93a936edb9142e8984",
+    "data/clean_prices.csv": "894531cd85d98f18d01b81a4beb85ddda2a10d0d854123bdb4b46151a23fafe7"
+  },
+  "frozen_strategy_config": {
+    "risk_aversion": 3.0,
+    "risk_window": 60,
+    "cost_aversion": 1.0,
+    "drawdown_stop": 0.1,
+    "cooldown_sessions": 5
+  },
+  "package_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "torch": "2.15.0",
+    "scipy": "1.18.1"
+  }
+}
