@@ -1,0 +1,443 @@
+{
+  "target": "open[T+2] / open[T+1] - 1",
+  "models": {
+    "plain_child40x3": {
+      "candidate": "plain/child40x3",
+      "family": "plain",
+      "profiles": [
+        [
+          {
+            "name": "child40",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "plain_child50x5": {
+      "candidate": "plain/child50x5",
+      "family": "plain",
+      "profiles": [
+        [
+          {
+            "name": "child50",
+            "leaves": 15,
+            "depth": 4,
+            "child": 50,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ]
+    },
+    "de": {
+      "candidate": "de/child50x5",
+      "family": "de",
+      "profiles": [
+        [
+          {
+            "name": "child50",
+            "leaves": 15,
+            "depth": 4,
+            "child": 50,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ]
+    },
+    "ddg": {
+      "candidate": "ddg/child60x3+child80x3",
+      "family": "ddg",
+      "profiles": [
+        [
+          {
+            "name": "child60",
+            "leaves": 15,
+            "depth": 4,
+            "child": 60,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "pl": {
+      "candidate": "pl/child40_col70x5",
+      "family": "pl",
+      "profiles": [
+        [
+          {
+            "name": "child40_col70",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.7,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ]
+    },
+    "ddg_pl": {
+      "candidate": "ddg_pl/child80x5",
+      "family": "ddg_pl",
+      "profiles": [
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ]
+    },
+    "ddg_de": {
+      "candidate": "ddg_de/child80x3",
+      "family": "ddg_de",
+      "profiles": [
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "pl_de": {
+      "candidate": "pl_de/child40_col70x3",
+      "family": "pl_de",
+      "profiles": [
+        [
+          {
+            "name": "child40_col70",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.7,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "ddg_pl_de": {
+      "candidate": "ddg_pl_de/child80x3",
+      "family": "ddg_pl_de",
+      "profiles": [
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "state_similarity": {
+      "candidate": "state_similarity/child40_col70x3+child40x3+child40_slowx3",
+      "family": "state_similarity",
+      "profiles": [
+        [
+          {
+            "name": "child40_col70",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.7,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child40",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child40_slow",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.025,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "small_shallow": {
+      "candidate": "small_shallow/depth2_1008x5",
+      "family": "small_shallow",
+      "profiles": [
+        [
+          {
+            "name": "depth2_1008",
+            "leaves": 3,
+            "depth": 2,
+            "child": 50,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 1008,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ]
+    },
+    "ridge_correction": {
+      "candidate": "ridge_correction/full_wholex3+half_wholex3+half_1008x3",
+      "family": "ridge_correction",
+      "profiles": [
+        [
+          {
+            "name": "full_whole",
+            "leaves": 3,
+            "depth": 2,
+            "child": 80,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "half_whole",
+            "leaves": 3,
+            "depth": 2,
+            "child": 80,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 0.5
+          },
+          3
+        ],
+        [
+          {
+            "name": "half_1008",
+            "leaves": 3,
+            "depth": 2,
+            "child": 50,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 1008,
+            "linear_penalty": 1.0,
+            "extra": 0.5
+          },
+          3
+        ]
+      ]
+    },
+    "return_over_volatility": {
+      "candidate": "return_over_volatility/child60x3+child40_slowx3",
+      "family": "return_over_volatility",
+      "profiles": [
+        [
+          {
+            "name": "child60",
+            "leaves": 15,
+            "depth": 4,
+            "child": 60,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child40_slow",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.025,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    },
+    "dart": {
+      "candidate": "dart/100_treesx5",
+      "family": "dart",
+      "profiles": [
+        [
+          {
+            "name": "100_trees",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 100
+          },
+          5
+        ]
+      ]
+    },
+    "quantile_interval": {
+      "candidate": "quantile_interval/child40_slowx3+child60x3+child50x3",
+      "family": "quantile_interval",
+      "profiles": [
+        [
+          {
+            "name": "child40_slow",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.025,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child60",
+            "leaves": 15,
+            "depth": 4,
+            "child": 60,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child50",
+            "leaves": 15,
+            "depth": 4,
+            "child": 50,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ]
+    }
+  },
+  "chosen": "ddg",
+  "first_signal": "2025-10-10",
+  "last_signal": "2026-10-21"
+}

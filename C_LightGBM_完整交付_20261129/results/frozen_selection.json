@@ -1,0 +1,500 @@
+{
+  "strategy": "local Boyd single-asset proxy",
+  "strategy_assumptions": {
+    "initial_cash": 100000.0,
+    "risk_aversion": 3.0,
+    "risk_window": 60,
+    "cost_aversion": 1.0,
+    "drawdown_stop": 0.1,
+    "cooldown": 5,
+    "buy_cost": 0.0005,
+    "sell_cost": 0.001,
+    "trading_days": 252
+  },
+  "primary": {
+    "train_rows": 3401,
+    "validation_rows": 241,
+    "latest_label": "2024-10-10"
+  },
+  "bearish": {
+    "train_rows": 2733,
+    "validation_rows": 240,
+    "latest_label": "2021-12-31"
+  },
+  "notes": "Primary uses validation RMSE early stopping then net annualized return ranking; 2022 uses an earlier inner early-stop set. Test execution follows this freeze.",
+  "nominees": [
+    {
+      "family": "plain",
+      "name": "child40x3",
+      "profiles": [
+        [
+          {
+            "name": "child40",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": false,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "plain",
+      "name": "child50x5",
+      "profiles": [
+        [
+          {
+            "name": "child50",
+            "leaves": 15,
+            "depth": 4,
+            "child": 50,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "de",
+      "name": "child50x5",
+      "profiles": [
+        [
+          {
+            "name": "child50",
+            "leaves": 15,
+            "depth": 4,
+            "child": 50,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "ddg",
+      "name": "child60x3+child80x3",
+      "profiles": [
+        [
+          {
+            "name": "child60",
+            "leaves": 15,
+            "depth": 4,
+            "child": 60,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "pl",
+      "name": "child40_col70x5",
+      "profiles": [
+        [
+          {
+            "name": "child40_col70",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.7,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "ddg_pl",
+      "name": "child80x5",
+      "profiles": [
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "ddg_de",
+      "name": "child80x3",
+      "profiles": [
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "pl_de",
+      "name": "child40_col70x3",
+      "profiles": [
+        [
+          {
+            "name": "child40_col70",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.7,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "ddg_pl_de",
+      "name": "child80x3",
+      "profiles": [
+        [
+          {
+            "name": "child80",
+            "leaves": 15,
+            "depth": 4,
+            "child": 80,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "state_similarity",
+      "name": "child40_col70x3+child40x3+child40_slowx3",
+      "profiles": [
+        [
+          {
+            "name": "child40_col70",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.7,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child40",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child40_slow",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.025,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": true
+    },
+    {
+      "family": "small_shallow",
+      "name": "depth2_1008x5",
+      "profiles": [
+        [
+          {
+            "name": "depth2_1008",
+            "leaves": 3,
+            "depth": 2,
+            "child": 50,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 1008,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          5
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "ridge_correction",
+      "name": "full_wholex3+half_wholex3+half_1008x3",
+      "profiles": [
+        [
+          {
+            "name": "full_whole",
+            "leaves": 3,
+            "depth": 2,
+            "child": 80,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "half_whole",
+            "leaves": 3,
+            "depth": 2,
+            "child": 80,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 0.5
+          },
+          3
+        ],
+        [
+          {
+            "name": "half_1008",
+            "leaves": 3,
+            "depth": 2,
+            "child": 50,
+            "rate": 0.03,
+            "l2": 10,
+            "column": 0.8,
+            "window": 1008,
+            "linear_penalty": 1.0,
+            "extra": 0.5
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "return_over_volatility",
+      "name": "child60x3+child40_slowx3",
+      "profiles": [
+        [
+          {
+            "name": "child60",
+            "leaves": 15,
+            "depth": 4,
+            "child": 60,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child40_slow",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.025,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "dart",
+      "name": "100_treesx5",
+      "profiles": [
+        [
+          {
+            "name": "100_trees",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 100
+          },
+          5
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    },
+    {
+      "family": "quantile_interval",
+      "name": "child40_slowx3+child60x3+child50x3",
+      "profiles": [
+        [
+          {
+            "name": "child40_slow",
+            "leaves": 15,
+            "depth": 4,
+            "child": 40,
+            "rate": 0.025,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child60",
+            "leaves": 15,
+            "depth": 4,
+            "child": 60,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ],
+        [
+          {
+            "name": "child50",
+            "leaves": 15,
+            "depth": 4,
+            "child": 50,
+            "rate": 0.05,
+            "l2": 1.0,
+            "column": 0.8,
+            "window": 0,
+            "linear_penalty": 1.0,
+            "extra": 1.0
+          },
+          3
+        ]
+      ],
+      "family_winner": true,
+      "eligible_vs_child40x3": false
+    }
+  ],
+  "chosen": [
+    "ddg",
+    "child60x3+child80x3"
+  ],
+  "incumbent": [
+    "plain",
+    "child40x3"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "total_return": 0.521955247327855,
+    "annualized_return": 0.551412475434121,
+    "sharpe": 1.5240695409589764,
+    "max_drawdown": 0.25277190310444864,
+    "first_half": -0.09422986806579237,
+    "second_half": 0.6802886225424856,
+    "passes": false,
+    "average_position": 1.0
+  },
+  "2022": {
+    "total_return": -0.2726376384475261,
+    "annualized_return": -0.28412307278243,
+    "sharpe": -1.0805012091702413,
+    "max_drawdown": 0.34578299974252635,
+    "first_half": -0.13252253605744224,
+    "second_half": -0.16152016417035364,
+    "passes": false,
+    "average_position": 1.0
+  },
+  "test": {
+    "total_return": -0.14946717859310188,
+    "annualized_return": -0.15056802312844153,
+    "sharpe": -0.32952941977545236,
+    "max_drawdown": 0.41719710489240036,
+    "first_half": 0.2239639046773756,
+    "second_half": -0.3050997515885978,
+    "passes": false,
+    "average_position": 1.0
+  }
+}
